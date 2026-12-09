@@ -9,3 +9,4 @@
 /docs/dist
 /docs/.astro
 /gb-model/*.blend1
+!/openspec/

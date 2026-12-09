@@ -4,6 +4,7 @@ import { Code } from '@astrojs/starlight/components';
 // The script that drives this page lives in its own file so the block below shows
 // the code that is actually running, not a copy that can drift out of date.
 import source from '../../scripts/threejs-example.ts?raw';
+import buttonsSource from '../../scripts/threejs-buttons.ts?raw';
 ---
 
 <StarlightPage
@@ -27,6 +28,17 @@ import source from '../../scripts/threejs-example.ts?raw';
 		Drag to orbit, scroll to zoom.
 	</p>
 
+	<p>
+		The model's own buttons work too: click or tap them, several at once on a
+		touchscreen. The D-pad is one rocker, as on the real thing, so where you press it
+		decides the direction, and the inner corners where two arms meet press both. It
+		works the other way as well: the model shows whatever the emulator is holding,
+		so pressing <kbd>Z</kbd> on the keyboard sinks the 3D A button. That is the
+		<code>press</code>/<code>release</code> pair of events at work: they report
+		every button edge, whatever caused it, so the page never has to track the
+		keyboard or a gamepad itself.
+	</p>
+
 	<div class="controls">
 		<input type="file" accept=".gb" id="rom" />
 		<span id="status">ready — choose a ROM (.gb)</span>
@@ -40,13 +52,21 @@ import source from '../../scripts/threejs-example.ts?raw';
 	<h2>The code</h2>
 
 	<p>
-		The whole example is one script. It expects the three elements above on the page:
+		The example is two scripts. The main one expects the three elements above on the page:
 		<code>#rom</code> (the file input), <code>#status</code>, and two canvases —
 		<code>#scene</code> for Three.js and the hidden <code>#gb</code> that the emulator
 		draws into.
 	</p>
 
 	<Code code={source} lang="ts" title="threejs-example.ts" />
+
+	<p>
+		The second decides which Game Boy buttons a press on the model means. It knows
+		nothing about Three.js or the emulator, which is what keeps the main script
+		about wiring.
+	</p>
+
+	<Code code={buttonsSource} lang="ts" title="threejs-buttons.ts" />
 </StarlightPage>
 
 <style>
